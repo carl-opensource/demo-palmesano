@@ -583,7 +583,7 @@ P.forEach((p,i)=>{
  loader.load(`img/${p[0]}.jpg`,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();u.uTex.value=t;const ia=t.image.width/t.image.height,pa=1.6;u.uRatio.value.set(ia>pa?pa/ia:1,ia>pa?1:ia/pa);});
  panels.push({m,u,c:i*STEP});
 });
-ring.position.y=.55;
+ring.position.y=1.25;
 /* red light line on the floor */
 const line=new THREE.Mesh(new THREE.TorusGeometry(RAD*.985,.012,8,200),new THREE.MeshBasicMaterial({color:0xd50f22,transparent:true,opacity:.0}));
 line.rotation.x=Math.PI/2;line.position.y=ring.position.y-H/2-GAP/2;scene.add(line);
@@ -627,8 +627,8 @@ function tick(){
   p.u.uIn.value=e;p.u.uFocus.value+=((1-Math.min(ad/1.15,1))-p.u.uFocus.value)*.12;p.u.uVel.value+=(sp-p.u.uVel.value)*.15;p.u.uHov.value+=((hov===i?1:0)-p.u.uHov.value)*.15;});
  line.material.opacity=.55*ei;
  if(best!==last){last=best;capb.textContent=P[best][1];capm.textContent=P[best][2];capn.textContent=String(best+1).padStart(2,"0")+" / "+N;capbar.style.transform=`translateX(${best*100}%)`;}
- const cz=mob?.6:-1.2;
- cam.position.set(mx*.6,.9+my*-.3+(1-ei)*2.2,cz+(1-ei)*3);cam.lookAt(mx*.8,.55,-RAD);
+ const cz=mob?2.2:1.4;
+ cam.position.set(mx*.6,.75+my*-.3+(1-ei)*2.2,cz+(1-ei)*3);cam.lookAt(mx*.8,mob?.2:-.15,-RAD);
  dust.rotation.y+=dt*.01;
  R.render(scene,cam);
 }
