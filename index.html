@@ -725,11 +725,11 @@ IT.forEach(([code,reg,acr,polys])=>{
 const cv=document.createElement("canvas");cv.width=cv.height=2048;const cx=cv.getContext("2d"),SPAN=12,toC=(x,z)=>[(x+SPAN/2)/SPAN*2048,(z+SPAN/2)/SPAN*2048];
 const pathAll=(f)=>{cx.beginPath();IT.forEach(([code,reg,acr,polys])=>{if(f&&!f(reg))return;polys.forEach(p=>{for(let i=0;i<p.length;i+=2){const[a,b]=toC(X(p[i]/1000+12.5),Z(p[i+1]/1000+42));i?cx.lineTo(a,b):cx.moveTo(a,b)}cx.closePath()})})};
 cx.shadowBlur=60;cx.shadowColor="rgba(150,170,200,.55)";cx.fillStyle="#fff";pathAll();cx.fill();
-cx.shadowColor="rgba(255,40,60,.9)";cx.shadowBlur=70;pathAll(r=>r===15);cx.fill();
+cx.shadowColor="rgba(255,40,60,.75)";cx.shadowBlur=22;pathAll(r=>r===15);cx.fill();
 cx.shadowBlur=0;cx.globalCompositeOperation="destination-out";pathAll();cx.fill();
 const glowT=new THREE.CanvasTexture(cv);glowT.colorSpace=THREE.SRGBColorSpace;
 const glow=new THREE.Mesh(new THREE.PlaneGeometry(SPAN,SPAN),new THREE.MeshBasicMaterial({map:glowT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.9}));glow.rotation.x=-Math.PI/2;glow.position.y=.0005;scene.add(glow);
-const PROV={61:"Caserta",62:"Benevento",63:"Napoli",64:"Avellino",65:"Salerno"},plabs=[];
+const PROV={62:"Benevento",64:"Avellino",65:"Salerno"},plabs=[];
 IT.forEach(([code,reg,acr,polys])=>{if(!PROV[code])return;let sx=0,sz=0,n=0,best=polys.reduce((a,b)=>b.length>a.length?b:a);for(let i=0;i<best.length;i+=2){sx+=X(best[i]/1000+12.5);sz+=Z(best[i+1]/1000+42);n++}
  const d=document.createElement("div");d.className="mlab big";d.innerHTML=`<span>${PROV[code]}</span>`;labEl.appendChild(d);plabs.push({d,p:new THREE.Vector3(sx/n,(code===61||code===63)?.06:.04,sz/n),code})});
 /* sea dots */
