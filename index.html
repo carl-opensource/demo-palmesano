@@ -66,8 +66,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .grain{position:absolute;inset:-50%;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hcopy{position:absolute;left:0;right:0;bottom:0;padding-bottom:clamp(28px,6vh,64px);pointer-events:none}
 .hcopy .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
-.hcopy .l{max-width:760px;pointer-events:auto}
-.hero h1{font-size:clamp(46px,7.4vw,118px)}
+.hcopy .l{max-width:1000px;pointer-events:auto}
+.hero h1{font-size:clamp(40px,5.4vw,92px);white-space:nowrap}
 .hero h1 span{display:block;overflow:hidden}
 .hero h1 span i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.8,.1,1)}
 .ready .hero h1 span i{transform:none}
@@ -628,7 +628,7 @@ function tick(){
  line.material.opacity=.55*ei;
  if(best!==last){last=best;capb.textContent=P[best][1];capm.textContent=P[best][2];capn.textContent=String(best+1).padStart(2,"0")+" / "+N;capbar.style.transform=`translateX(${best*100}%)`;}
  const cz=mob?2.2:1.4;
- cam.position.set(mx*.6,.75+my*-.3+(1-ei)*2.2,cz+(1-ei)*3);cam.lookAt(mx*.8,mob?.2:-.15,-RAD);
+ cam.position.set(mx*.6,.75+my*-.3+(1-ei)*2.2,cz+(1-ei)*3);cam.lookAt(mx*.8,mob?-.2:-.55,-RAD);
  dust.rotation.y+=dt*.01;
  R.render(scene,cam);
 }
