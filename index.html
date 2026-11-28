@@ -264,6 +264,7 @@ section{position:relative}
 .mlab span{display:block;padding:6px 10px;border-radius:9px;background:rgba(15,17,20,.78);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);font-size:12.5px;font-weight:700}
 .mlab.hq span{border-color:rgba(213,15,34,.7)}
 .mlab.big span{font-size:13px;background:transparent;border:0;backdrop-filter:none;color:#c9ccd2;font-weight:600;letter-spacing:.02em}
+#mlabels{position:absolute;inset:0;z-index:3;pointer-events:none}
 .mhint{position:absolute;right:24px;bottom:22px;font-size:12.5px;color:#7d838b;pointer-events:none}
 @media (max-width:980px){
  .rete{height:auto;min-height:0;display:flex;flex-direction:column}
@@ -274,7 +275,7 @@ section{position:relative}
  .rlist li{flex:none}
  .rlist button{width:auto;min-width:190px;background:rgba(255,255,255,.05)}
  .rlist .t{display:none}
- #mlabels{position:absolute;left:0;right:0;bottom:0;height:62vh;min-height:420px;pointer-events:none}
+ #mlabels{position:absolute;left:0;right:0;top:0;pointer-events:none}
 }
 
 
@@ -760,7 +761,7 @@ const regionP=new THREE.Vector3(X(15.25),.05,Z(40.55));
 
 let W=1,H=1,mob=false;
 function size(){W=canvas.clientWidth;H=canvas.clientHeight;mob=innerWidth<980;R.setSize(W,H,false);cam.aspect=W/H;
- if(!mob)cam.setViewOffset(W,H,-W*.17,0,W,H);else cam.clearViewOffset();cam.updateProjectionMatrix()}
+ if(!mob)cam.setViewOffset(W,H,-W*.17,0,W,H);else cam.clearViewOffset();cam.updateProjectionMatrix();labEl.style.top=(mob?canvas.offsetTop:0)+"px";labEl.style.height=H+"px";labEl.style.bottom="auto"}
 size();addEventListener("resize",size);
 
 /* camera states */
@@ -792,7 +793,7 @@ function frame(){
   const pu=(t*.7+i*.21)%1;p.ring.scale.setScalar(1+pu*1.6);p.ring.material.opacity=(1-pu)*.8*e*(i===sel||sel<0?1:.4);
   if(p.arc){p.arc.uT.value=t;p.arc.uA.value=e*close}
   v.copy(p.top);v.project(cam);const x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H;labs[i].style.transform=`translate(${x}px,${y}px) translate(-50%,-110%)`;
-  labs[i].classList.toggle("on",e>.6&&close>.55&&(sel<0||i===sel||!mob)&&v.z<1&&x>(mob?10:W*.4)&&x<W-10&&y>10&&y<H-10)});
+  labs[i].classList.toggle("on",e>.6&&close>.55&&(!mob||i===sel||(sel<0&&(i===0||i===5)))&&v.z<1&&x>(mob?10:W*.4)&&x<W-10&&y>10&&y<H-10)});
  v.copy(regionP);v.project(cam);region.style.transform=`translate(${(v.x*.5+.5)*W}px,${(-v.y*.5+.5)*H}px) translate(-50%,-50%)`;region.classList.toggle("on",phase===2&&close<.6);
  plabs.forEach(l=>{v.copy(l.p);v.project(cam);const x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H;l.d.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;l.d.classList.toggle("on",phase===2&&close>.6&&v.z<1&&x>(mob?10:W*.42)&&x<W-10&&y>10&&y<H-10&&(l.code!==63&&l.code!==61||sel>=0?true:true))});
  
