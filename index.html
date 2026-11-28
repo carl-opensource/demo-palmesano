@@ -537,7 +537,9 @@ const sl=$("#sedil");$("#sl").onclick=()=>sl.scrollBy({left:-sl.clientWidth*.6,b
 
 /* nav, menu, reveal */
 const nav=$("#nav"),hero=$("#hero");
-function onS(){if(!mg.classList.contains("open"))nav.classList.toggle("solid",scrollY>hero.offsetHeight-90);}
+const db=document.querySelector(".demo");
+function onS(){nav.style.top=Math.max(0,db.offsetHeight-scrollY)+"px";if(!mg.classList.contains("open"))nav.classList.toggle("solid",scrollY>hero.offsetHeight-90);}
+addEventListener("resize",onS);
 addEventListener("scroll",onS,{passive:true});onS();
 $("#burger").onclick=()=>$("#mm").classList.add("open");$("#mmx").onclick=()=>$("#mm").classList.remove("open");
 document.querySelectorAll("#mm a").forEach(a=>a.onclick=()=>$("#mm").classList.remove("open"));
@@ -608,12 +610,12 @@ let hov=-1;canvas.addEventListener("mousemove",e=>{if(drag)return;v2.set(e.clien
 /* caption */
 const capb=document.getElementById("capb"),capm=document.getElementById("capm"),capn=document.getElementById("capn"),capbar=document.getElementById("capbar");let last=-1;
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
-const clock=new THREE.Clock();let t0=0,visible=true;
+const clock=new THREE.Clock(),T0=performance.now();let t0=0,visible=true;
 new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(hero);
 requestAnimationFrame(()=>document.documentElement.classList.add("ready"));
 function tick(){
  requestAnimationFrame(tick);if(!visible)return;
- const dt=Math.min(clock.getDelta(),.05);t0+=dt;
+ const dt=Math.min(clock.getDelta(),.05);t0=(performance.now()-T0)/1000;
  const intro=reduce?1:Math.min(1,t0/2.6),ei=1-Math.pow(1-intro,4);
  vel*=drag?.82:.93;rot+=vel+auto+(reduce?0:(1-ei)*.02);
  if(reduce&&t0<.1)rot=0;
@@ -631,7 +633,7 @@ function tick(){
  R.render(scene,cam);
 }
 tick();
-window.__g={R,ring,cam,panels,scene};
+window.__g={R,ring,cam,panels,scene,frame:()=>{visible=true;tick();}};
 }
 </script>
 </body>
