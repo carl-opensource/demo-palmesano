@@ -558,7 +558,7 @@ else{
 R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0b0c0f,8,26);
 const cam=new THREE.PerspectiveCamera(50,1,.1,100);
-const P=[["g01","Lancia","Nuova Gamma"],["g02","Mazda","La gamma Mazda"],["g03","Peugeot","208"],["g04","Citroën","C3"],["g05","Jeep","Avenger"],["g06","Alfa Romeo","Junior Ibrida"],["g07","Jeep","Compass e-Hybrid"],["g08","Mazda","Mazda2 Hybrid"],["g09","Fiat","Grande Panda"],["g10","Fiat Professional","Ducato"],["g11","Citroën","Berlingo Van"],["g12","AMICA Pro","Veicoli commerciali"]];
+const P=[["g01","Lancia","Nuova Gamma"],["g02","Mazda","La gamma Mazda"],["g03","Peugeot","208"],["g04","Citroën","C3"],["g05","Jeep","Avenger"],["g06","Alfa Romeo","Junior Ibrida"],["g07","Jeep","Compass e-Hybrid"],["g08","Mazda","Mazda2 Hybrid"],["g13","Peugeot","Partner"],["g10","Fiat Professional","Ducato"],["g11","Citroën","Berlingo Van"],["g12","AMICA Pro","Veicoli commerciali"]];
 const N=P.length,RAD=8.4,STEP=Math.PI*2/N,TH=STEP*.9,H=RAD*TH/1.6,GAP=.12;
 const ring=new THREE.Group();scene.add(ring);
 const VS=`uniform float uVel;uniform float uIn;varying vec2 vUv;void main(){vUv=uv;vec3 p=position;float b=sin(uv.y*3.14159);p.xz*=1.0+uVel*0.05*b;p.y+= (1.0-uIn)*-2.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}`;
@@ -588,9 +588,10 @@ ring.position.y=1.25;
 const line=new THREE.Mesh(new THREE.TorusGeometry(RAD*.985,.012,8,200),new THREE.MeshBasicMaterial({color:0xd50f22,transparent:true,opacity:.0}));
 line.rotation.x=Math.PI/2;line.position.y=ring.position.y-H/2-GAP/2;scene.add(line);
 /* dust */
-const DN=600,dp=new Float32Array(DN*3);for(let i=0;i<DN;i++){const a=Math.random()*6.283,r=Math.random()*RAD*.9;dp[i*3]=Math.cos(a)*r;dp[i*3+1]=Math.random()*6-3;dp[i*3+2]=Math.sin(a)*r;}
+const dc=document.createElement("canvas");dc.width=dc.height=32;const dx=dc.getContext("2d"),gr=dx.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(1,"rgba(255,255,255,0)");dx.fillStyle=gr;dx.fillRect(0,0,32,32);
+const DN=500,dp=new Float32Array(DN*3);for(let i=0;i<DN;i++){const a=Math.random()*6.283,r=RAD*(.45+Math.random()*.5);dp[i*3]=Math.cos(a)*r;dp[i*3+1]=Math.random()*6-3;dp[i*3+2]=Math.sin(a)*r;}
 const dg=new THREE.BufferGeometry();dg.setAttribute("position",new THREE.BufferAttribute(dp,3));
-const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xffffff,size:.025,transparent:true,opacity:.35,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(dust);
+const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xffffff,size:.05,map:new THREE.CanvasTexture(dc),transparent:true,opacity:.45,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(dust);
 
 let W=1,Hh=1,mob=false;
 function size(){W=hero.clientWidth;Hh=hero.clientHeight;mob=W<760;R.setSize(W,Hh,false);cam.aspect=W/Hh;cam.fov=mob?68:48;cam.updateProjectionMatrix();}
