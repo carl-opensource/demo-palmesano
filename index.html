@@ -109,7 +109,9 @@ section{position:relative}
 .card .k.r{background:var(--red)}
 .c1{grid-column:span 7;min-height:520px}
 .c2{grid-column:span 5;min-height:520px}
-.c3{grid-column:span 12;min-height:460px}
+.c3{grid-column:span 12;min-height:480px}
+.c3::after{background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 42%,rgba(0,0,0,0) 70%)}
+.c3 .tx{right:auto;max-width:620px;top:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
 .tri{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr;z-index:-1}
 .tri img{position:relative;inset:auto;height:100%}
 .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px}
@@ -124,11 +126,11 @@ section{position:relative}
 .blist{list-style:none;border-top:1px solid var(--lineD)}
 .blist li{border-bottom:1px solid var(--lineD)}
 .blist button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 4px;text-align:left;color:#6f7580;transition:color .25s,padding .35s cubic-bezier(.2,.8,.1,1)}
-.blist button span{font-size:clamp(24px,2.5vw,38px);font-stretch:122%;font-weight:800;letter-spacing:-.015em;line-height:1.05}
+.blist button .bn{font-size:clamp(24px,2.5vw,38px);font-stretch:122%;font-weight:800;letter-spacing:-.015em;line-height:1.05}
 .blist button small{font-size:13px;font-weight:600;color:#8d939c}
 .blist button:hover{color:#d9dce0}
 .blist button[aria-selected=true]{color:#fff;padding-left:18px}
-.blist button[aria-selected=true] span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:14px;vertical-align:.25em}
+.blist button[aria-selected=true] .bn::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:14px;vertical-align:.25em}
 .stage{position:sticky;top:96px}
 .sv{position:relative;aspect-ratio:16/11;border-radius:22px;overflow:hidden;background:radial-gradient(120% 120% at 30% 20%,#2a2e36,#121418)}
 .sv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s,transform 1.4s cubic-bezier(.2,.8,.1,1)}
@@ -256,10 +258,10 @@ section{position:relative}
  .blist{display:flex;gap:8px;overflow-x:auto;border:0;padding-bottom:6px}
  .blist li{border:0;flex:none}
  .blist button{padding:10px 16px;border-radius:999px;border:1px solid var(--lineD)}
- .blist button span{font-size:17px}
+ .blist button .bn{font-size:17px}
  .blist button small{display:none}
  .blist button[aria-selected=true]{padding-left:16px;background:#fff;color:var(--ink)}
- .blist button[aria-selected=true] span::before{display:none}
+ .blist button[aria-selected=true] .bn::before{display:none}
  .sedi{grid-auto-columns:82%}
  .srv li{grid-template-columns:52px 1fr}
  .srv li p{grid-column:2}
@@ -491,7 +493,7 @@ DD($("#ddSede"),SEDI.map(s=>s[0]),st.sede,v=>{st.sede=v;upd()});upd();
 /* brand explorer */
 const sv=$("#sv");
 BR.forEach(b=>{if(b.img){const im=new Image();im.src=`img/${b.img}.jpg`;im.alt=b.n;im.loading="lazy";im.dataset.n=b.n;sv.appendChild(im);}});
-$("#blist").innerHTML=BR.map((b,i)=>`<li><button role="tab" aria-selected="false" data-i="${i}"><span>${b.n}</span><small>${b.nw?'<span class="tagN">Nuovo</span>':""}</small></button></li>`).join("");
+$("#blist").innerHTML=BR.map((b,i)=>`<li><button role="tab" aria-selected="false" data-i="${i}"><span class="bn">${b.n}</span><small>${b.nw?'<span class="tagN">Nuovo</span>':""}</small></button></li>`).join("");
 function selB(i){const b=BR[i];
  document.querySelectorAll("#blist button").forEach((x,k)=>x.setAttribute("aria-selected",k===i));
  sv.querySelectorAll("img").forEach(im=>im.classList.toggle("on",im.dataset.n===b.n));
