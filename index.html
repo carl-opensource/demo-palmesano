@@ -778,6 +778,7 @@ let vis=false,T0=0;new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(es[
 const v=new THREE.Vector3(),tmp=new THREE.Vector3();
 function frame(){
  const now=performance.now(),t=now/1000;
+ if(!phase){const r=canvas.getBoundingClientRect();if(r.top<innerHeight*.75&&r.bottom>innerHeight*.25){phase=1;start=now}}
  if(phase===1){const k=(now-start)/1000;if(k>1.6||reduce){phase=2;if(sel<0)goal=closeFor(-1)}}
  const lerp=phase===2?.035:.02;
  /* orbit offset around target */
@@ -796,7 +797,7 @@ function frame(){
  plabs.forEach(l=>{v.copy(l.p);v.project(cam);const x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H;l.d.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;l.d.classList.toggle("on",phase===2&&close>.6&&v.z<1&&x>(mob?10:W*.42)&&x<W-10&&y>10&&y<H-10&&(l.code!==63&&l.code!==61||sel>=0?true:true))});
  
  R.render(scene,cam)}
-function tick(){requestAnimationFrame(tick);if(vis||phase===0&&false)frame()}
+function tick(){requestAnimationFrame(tick);if(vis)frame()}
 tick();window.__m={frame,select};
 }
 </script>
