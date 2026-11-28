@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .burger i{display:block;width:20px;height:2px;background:currentColor;margin:5px auto;border-radius:2px}
 
 /* MEGA */
-.mega{position:absolute;top:72px;left:0;right:0;pointer-events:none;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s}
+.mega{position:absolute;top:76px;left:0;right:0;margin-inline:auto;width:min(1320px,100% - 48px);pointer-events:none;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s}
 .mega.open{opacity:1;transform:none;pointer-events:auto}
 .mega .in{background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45),0 0 0 1px var(--line);padding:18px;display:grid;grid-template-columns:2.4fr 1fr;gap:18px;max-height:calc(100vh - 120px);overflow:auto}
 .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;align-content:start}
@@ -336,7 +336,7 @@ section{position:relative}
   </nav>
   <button class="burger" id="burger" aria-label="Apri menu"><i></i><i></i><i></i></button>
  </div>
- <div class="mega wrap" id="mega" role="region" aria-label="Marchi">
+ <div class="mega" id="mega" role="region" aria-label="Marchi">
   <div class="in">
    <div class="mgrid" id="mgrid"></div>
    <a class="mfeat" href="#novita"><img src="img/g03.jpg" alt=""><div><b>Peugeot, Citroën e Mazda</b>Ora concessionaria ufficiale per Caserta e provincia.</div></a>
