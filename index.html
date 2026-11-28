@@ -705,14 +705,14 @@ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.01,200);
 const K=.755,X=lo=>(lo-12.5)*K,Z=la=>-(la-42);
 scene.add(new THREE.HemisphereLight(0xdfe6ef,0x0b0c0f,1.1));
 const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(-4,8,6);scene.add(dl);
-const rl=new THREE.PointLight(0xff2a3d,1.2,1.6,2);rl.position.set(X(14.28),.35,Z(41.0));scene.add(rl);
+const rl=new THREE.PointLight(0xff2a3d,1.2,1.6,2);rl.position.set(X(14.28),.35,Z(41.0));/* no point light */
 const mGrey=[new THREE.MeshStandardMaterial({color:0x2a2e35,roughness:.65,metalness:.2}),new THREE.MeshStandardMaterial({color:0x1b1e23,roughness:.8})];
 const mCamp=[new THREE.MeshStandardMaterial({color:0x4a1a1f,roughness:.55,metalness:.2,emissive:0x0e0203}),new THREE.MeshStandardMaterial({color:0x3a1014,roughness:.7})];
 const mHQ=[new THREE.MeshStandardMaterial({color:0xb30c1c,roughness:.42,metalness:.3,emissive:0x1c0204}),new THREE.MeshStandardMaterial({color:0x8a0a17,roughness:.6})];
 const edgeM=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.14});
 const map=new THREE.Group();scene.add(map);const provs=[];
 IT.forEach(([code,reg,acr,polys])=>{
- const camp=reg===15,hq=code===61||code===63;const depth=hq?.16:camp?.09:.035;
+ const camp=reg===15,hq=code===61||code===63;const depth=hq?.055:camp?.035:.018;
  polys.forEach(p=>{const sh=new THREE.Shape();for(let i=0;i<p.length;i+=2){const x=X(p[i]/1000+12.5),y=-Z(p[i+1]/1000+42);i?sh.lineTo(x,y):sh.moveTo(x,y)}
   const g=new THREE.ExtrudeGeometry(sh,{depth,bevelEnabled:false});g.rotateX(-Math.PI/2);
   const m=new THREE.Mesh(g,hq?mHQ:camp?mCamp:mGrey);m.userData={camp,hq,depth};map.add(m);provs.push(m);
@@ -725,14 +725,14 @@ const sea=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShaderMaterial
 sea.rotation.x=-Math.PI/2;sea.position.y=-.002;scene.add(sea);
 /* pins + arcs */
 const pins=[],labs=[];const hq=SEDI[0];
-const HQ=new THREE.Vector3(X(hq[4]),.16,Z(hq[3]));
-SEDI.forEach((s,i)=>{const top=(i===0||i>=4?.16:.16);const p=new THREE.Vector3(X(s[4]),top,Z(s[3]));
+const HQ=new THREE.Vector3(X(hq[4]),.056,Z(hq[3]));
+SEDI.forEach((s,i)=>{const top=.056;const p=new THREE.Vector3(X(s[4]),top,Z(s[3]));
  const g=new THREE.Group();g.position.copy(p);
  const beam=new THREE.Mesh(new THREE.CylinderGeometry(.0025,.0025,.12,6,1,true),new THREE.MeshBasicMaterial({color:i?0xffffff:0xff3346,transparent:true,opacity:.0,blending:THREE.AdditiveBlending,depthWrite:false}));beam.position.y=.06;g.add(beam);
  const head=new THREE.Mesh(new THREE.SphereGeometry(.008,16,12),new THREE.MeshBasicMaterial({color:i?0xffffff:0xff3346}));head.position.y=.12;g.add(head);
  const ring=new THREE.Mesh(new THREE.RingGeometry(.018,.024,40),new THREE.MeshBasicMaterial({color:0xff3346,transparent:true,opacity:0,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.003;g.add(ring);
  g.scale.setScalar(.001);scene.add(g);pins.push({g,beam,ring,head,p,top:p.clone().add(new THREE.Vector3(0,.14,0))});
- if(i){const mid=p.clone().lerp(HQ,.5);mid.y+=.08+p.distanceTo(HQ)*.35;const c=new THREE.QuadraticBezierCurve3(HQ.clone().setY(.17),mid,p.clone().setY(.17));
+ if(i){const mid=p.clone().lerp(HQ,.5);mid.y+=.03+p.distanceTo(HQ)*.35;const c=new THREE.QuadraticBezierCurve3(HQ.clone().setY(.06),mid,p.clone().setY(.06));
   const u={uT:{value:0},uA:{value:0},uO:{value:i*.17}};
   const t=new THREE.Mesh(new THREE.TubeGeometry(c,64,.0022,5,false),new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
    vertexShader:`varying float vX;void main(){vX=uv.x;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -740,7 +740,7 @@ SEDI.forEach((s,i)=>{const top=(i===0||i>=4?.16:.16);const p=new THREE.Vector3(X
   scene.add(t);pins[i].arc=u;}
  const d=document.createElement("div");d.className="mlab"+(i?"":" hq");d.innerHTML=`<span>${s[0]}</span>`;labEl.appendChild(d);labs.push(d);});
 const region=document.createElement("div");region.className="mlab big";region.innerHTML="<span>CAMPANIA</span>";labEl.appendChild(region);
-const regionP=new THREE.Vector3(X(15.25),.1,Z(40.55));
+const regionP=new THREE.Vector3(X(15.25),.05,Z(40.55));
 
 let W=1,H=1,mob=false;
 function size(){W=canvas.clientWidth;H=canvas.clientHeight;mob=innerWidth<980;R.setSize(W,H,false);cam.aspect=W/H;
@@ -750,7 +750,7 @@ size();addEventListener("resize",size);
 /* camera states */
 const OV={p:new THREE.Vector3(.2,10.5,8.2),t:new THREE.Vector3(.35,0,.6)};
 const CAMP_T=new THREE.Vector3(X(14.27),.1,Z(40.99));
-function closeFor(i){const t=i<0?CAMP_T.clone():pins[i].p.clone().setY(.1);const off=new THREE.Vector3(.2,.62,.58).multiplyScalar(i<0?1:.6);return{p:t.clone().add(off),t}}
+function closeFor(i){const t=i<0?CAMP_T.clone():pins[i].p.clone().setY(.1);const off=new THREE.Vector3(.2,.62,.58).multiplyScalar(i<0?1:.8);return{p:t.clone().add(off),t}}
 const cp=OV.p.clone(),ct=OV.t.clone();let goal=OV,phase=0,start=0,sel=-1,orbit=0,drag=false,lx=0,ly=0,ox=0,oy=0;
 cam.position.copy(cp);cam.lookAt(ct);
 function select(i){sel=i;goal=closeFor(i);list.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));ox=0;oy=0}
@@ -777,7 +777,7 @@ function frame(){
   v.copy(p.top);v.project(cam);const x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H;labs[i].style.transform=`translate(${x}px,${y}px) translate(-50%,-110%)`;
   labs[i].classList.toggle("on",e>.6&&close>.55&&(sel<0||i===sel||!mob)&&v.z<1&&x>(mob?10:W*.4)&&x<W-10&&y>10&&y<H-10)});
  v.copy(regionP);v.project(cam);region.style.transform=`translate(${(v.x*.5+.5)*W}px,${(-v.y*.5+.5)*H}px) translate(-50%,-50%)`;region.classList.toggle("on",phase===2&&close<.85&&close>.15);
- rl.intensity=1.2*close;
+ 
  R.render(scene,cam)}
 function tick(){requestAnimationFrame(tick);if(vis||phase===0&&false)frame()}
 tick();window.__m={frame,select};
